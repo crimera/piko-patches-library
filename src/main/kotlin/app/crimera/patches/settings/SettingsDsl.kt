@@ -4,22 +4,13 @@ import app.morphe.patcher.patch.PatchBuilder
 
 data class SettingStrings(
     val titleResourceName: String,
-    val summaryResourceName: String?,
+    val summaryResourceName: String? = null,
 )
 
 fun settingStrings(
-    baseName: String,
-    summary: Boolean = true,
-) =
-    SettingStrings(
-        titleResourceName = "${baseName}_title",
-        summaryResourceName = if (summary) "${baseName}_summary" else null,
-    )
-
-fun settingStrings(
-    titleResourceName: String,
-    summaryResourceName: String?,
-) = SettingStrings(titleResourceName, summaryResourceName)
+    title: String,
+    summary: String? = null,
+) = SettingStrings(title, summary)
 
 fun choice(
     id: String,

@@ -102,9 +102,42 @@ final class PikoPreferenceStyle {
                 LinearLayout.LayoutParams.WRAP_CONTENT,
                 1f
         );
-        textParams.setMarginEnd(dp(context, 14));
+        if (trailingAccessory != TrailingAccessory.NONE) {
+            textParams.setMarginEnd(dp(context, 14));
+        }
         row.addView(textContainer, textParams);
-        addTitle(context, textContainer, 0f, navigation);
+
+        if (trailingAccessory == TrailingAccessory.DOTS || trailingAccessory == TrailingAccessory.CHEVRON) {
+            LinearLayout titleRow = new LinearLayout(context);
+            titleRow.setOrientation(LinearLayout.HORIZONTAL);
+            titleRow.setGravity(Gravity.CENTER_VERTICAL);
+            addTitle(context, titleRow, 1f, navigation);
+
+            TextView value = new TextView(context);
+            value.setTag(TAG_VALUE);
+            value.setTextSize(
+                    TypedValue.COMPLEX_UNIT_SP,
+                    TITLE_TEXT_SIZES[typographyScale(context)]
+            );
+            value.setTypeface(PikoTheme.typeface(context, SettingsFont.ROW_SUMMARY, Typeface.DEFAULT));
+            value.setTextColor(secondaryTextColor(context));
+            value.setGravity(Gravity.END);
+            value.setMaxWidth(context.getResources().getDisplayMetrics().widthPixels * 11 / 20);
+            value.setVisibility(View.GONE);
+            LinearLayout.LayoutParams valueParams = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+            );
+            valueParams.setMarginStart(dp(context, 12));
+            titleRow.addView(value, valueParams);
+
+            textContainer.addView(titleRow, new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+            ));
+        } else {
+            addTitle(context, textContainer, 0f, navigation);
+        }
 
         TextView summary = new TextView(context);
         summary.setTag(TAG_SUMMARY);
@@ -121,25 +154,6 @@ final class PikoPreferenceStyle {
                 LinearLayout.LayoutParams.WRAP_CONTENT
         ));
 
-        if (trailingAccessory == TrailingAccessory.DOTS || trailingAccessory == TrailingAccessory.CHEVRON) {
-            TextView value = new TextView(context);
-            value.setTag(TAG_VALUE);
-            value.setTextSize(
-                    TypedValue.COMPLEX_UNIT_SP,
-                    TITLE_TEXT_SIZES[typographyScale(context)]
-            );
-            value.setTypeface(PikoTheme.typeface(context, SettingsFont.ROW_SUMMARY, Typeface.DEFAULT));
-            value.setTextColor(secondaryTextColor(context));
-            value.setGravity(Gravity.END);
-            value.setMaxWidth(context.getResources().getDisplayMetrics().widthPixels * 11 / 20);
-            value.setVisibility(View.GONE);
-            LinearLayout.LayoutParams valueParams = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.WRAP_CONTENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT
-            );
-            valueParams.setMarginEnd(dp(context, 8));
-            row.addView(value, valueParams);
-        }
         if (trailingAccessory == TrailingAccessory.SWITCH) {
             SettingsUi.SwitchControl switchView =
                     new SettingsUi.SwitchControl(context);
@@ -194,7 +208,6 @@ final class PikoPreferenceStyle {
                 LinearLayout.LayoutParams.WRAP_CONTENT,
                 weight
         );
-        if (weight != 0f) params.setMarginEnd(dp(context, 14));
         parent.addView(title, params);
     }
 

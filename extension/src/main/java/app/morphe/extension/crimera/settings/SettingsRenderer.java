@@ -115,7 +115,9 @@ public final class SettingsRenderer {
     ) {
         String path = result.path;
         if (isRtl) path = path.replace(" \u2192 ", " \u2190 ");
-        return path;
+        if (path.isEmpty()) return result.summary;
+        if (result.summary.isEmpty()) return path;
+        return path + "\n" + result.summary;
     }
 
     private static CharSequence highlight(
@@ -550,5 +552,8 @@ public final class SettingsRenderer {
         preference.setKey(node.id);
         preference.setOrder(node.order);
         preference.setTitle(node.title.toString());
+        if (node.summary != null) {
+            preference.setSummary(node.summary.toString());
+        }
     }
 }

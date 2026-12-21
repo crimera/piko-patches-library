@@ -16,8 +16,6 @@ internal object Categories {
         SettingsCategory(
             id = "app.timeline",
             titleResourceName = "piko_app_category_timeline_title",
-            summaryResourceName = null,
-            iconResourceName = null,
             order = 100,
         )
 
@@ -25,8 +23,6 @@ internal object Categories {
         SettingsCategory(
             id = "app.content",
             titleResourceName = "piko_app_category_content_title",
-            summaryResourceName = null,
-            iconResourceName = null,
             order = 200,
         )
 }
