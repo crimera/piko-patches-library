@@ -1,3 +1,10 @@
+# [0.11.0-dev.2](https://github.com/crimera/piko-patches-library/compare/v0.11.0-dev.1...v0.11.0-dev.2) (2026-12-21)
+
+
+### Features
+
+* **settings:** Simplify settingStrings DSL, align preference value layout, and upgrade to AGP 9.5.3 ([983b865](https://github.com/crimera/piko-patches-library/commit/983b8655b03a7c3dfe067d8bb9f95f3ae748cdce))
+
 # [0.11.0-dev.1](https://github.com/crimera/piko-patches-library/compare/v0.10.1-dev.5...v0.11.0-dev.1) (2026-11-17)
 
 
