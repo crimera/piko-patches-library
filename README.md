@@ -47,13 +47,13 @@ dependencies { compileOnly("app.crimera:piko-extension-library:0.2.0") }
 
 `PikoLogger` takes `BooleanSupplier` gates, so each app decides where its switches live and keeps a thin static facade over one instance.
 
-The artifact is published to GitHub Packages (`maven.pkg.github.com/crimera/piko-patches-library`). Add the repository with credentials in the consumer's `settings.gradle.kts`:
+The artifact is published to GitHub Packages (`maven.pkg.github.com/piko-org/piko-patches-library`). Add the repository with credentials in the consumer's `settings.gradle.kts`:
 
 ```kotlin
 dependencyResolutionManagement {
     repositories {
         maven {
-            url = uri("https://maven.pkg.github.com/crimera/piko-patches-library")
+            url = uri("https://maven.pkg.github.com/piko-org/piko-patches-library")
             credentials {
                 username = providers.gradleProperty("gpr.user").getOrElse(System.getenv("GITHUB_ACTOR"))
                 password = providers.gradleProperty("gpr.key").getOrElse(System.getenv("GITHUB_TOKEN"))
@@ -160,7 +160,7 @@ sheet.addButton(new ButtonView(activity, ButtonView.ButtonStyle.FILLED, "Downloa
 sheet.show();
 ```
 
-Install the theme before the first sheet is built. piko-ig-lite's `DownloadSheet` and its `InstagramSheetTheme` are a worked example of an app theme that resolves the host's own theme attributes.
+Install the theme before the first sheet is built. Piko IG Minimal's `DownloadSheet` and its `InstagramSheetTheme` are a worked example of an app theme that resolves the host's own theme attributes.
 
 ## Linters
 

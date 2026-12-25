@@ -1,6 +1,6 @@
 Piko Patches Library
 Copyright (C) 2026 crimera
-https://github.com/crimera/piko-patches-library
+https://github.com/piko-org/piko-patches-library
 
 =============
 
@@ -16,7 +16,7 @@ projects:
     file-specific GPLv3 Section 7 notice, which must be preserved.
 
     morphe-bytecode
-    https://github.com/crimera/morphe-bytecode
+    https://github.com/piko-org/morphe-bytecode
     Copyright (C) 2026 crimera
     Licensed under GPL-3.0-or-later.
 
