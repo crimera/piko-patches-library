@@ -7,7 +7,7 @@ plugins {
     // Declared here so the :extension module shares this build's plugin classpath (one Kotlin
     // Gradle plugin version) instead of resolving AGP's bundled Kotlin separately. Matches the AGP
     // the Morphe patches Gradle plugin applies to consumer extension modules.
-    id("com.android.library") version "9.1.0" apply false
+    id("com.android.library") version "9.5.3" apply false
 }
 
 group = "app.crimera"
@@ -28,16 +28,16 @@ kotlin {
 
 dependencies {
     // The patcher API every helper emits into.
-    api("app.morphe:morphe-patcher:2.0.0")
+    api("app.morphe:morphe-patcher:2.4.0")
 
     // Patch-side utilities (bundled resources, resource mapping, settings helpers).
-    api("app.morphe:morphe-patches-library:2.0.1-dev.1")
+    api("app.morphe:morphe-patches-library:2.2.0-dev.4")
 
     // The dexlib2 fork the patcher and this library are built against.
-    api("com.github.MorpheApp.smali:smali-dexlib2:4220ae75f7")
+    api("com.github.MorpheApp.smali:smali-dexlib2:5eaff5a2c9")
 
     // Typed bytecode emission used by the semantic bridge emitters.
-    api("crimera:morphe-bytecode:0.1.4")
+    api("crimera:morphe-bytecode:0.1.5")
 
     testImplementation(kotlin("test"))
 }

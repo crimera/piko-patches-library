@@ -1,25 +1,16 @@
 package app.crimera.patches.settings
 
-import app.morphe.patcher.patch.BytecodePatchBuilder
+import app.morphe.patcher.patch.PatchBuilder
 
 data class SettingStrings(
     val titleResourceName: String,
-    val summaryResourceName: String?,
+    val summaryResourceName: String? = null,
 )
 
 fun settingStrings(
-    baseName: String,
-    summary: Boolean = true,
-) =
-    SettingStrings(
-        titleResourceName = "${baseName}_title",
-        summaryResourceName = if (summary) "${baseName}_summary" else null,
-    )
-
-fun settingStrings(
-    titleResourceName: String,
-    summaryResourceName: String?,
-) = SettingStrings(titleResourceName, summaryResourceName)
+    title: String,
+    summary: String? = null,
+) = SettingStrings(title, summary)
 
 fun choice(
     id: String,
@@ -171,7 +162,7 @@ fun SettingsGroupBuilder.customScreen(
  * Declares settings from a patch and makes the patch depend on the contribution that registers them.
  * The returned definitions are what the patch uses to read the settings in bytecode.
  */
-fun <T> BytecodePatchBuilder.contributeSettings(
+fun <T> PatchBuilder<*>.contributeSettings(
     config: SettingsPatchConfig,
     block: SettingsContributionBuilder.() -> T,
 ): T {
@@ -183,7 +174,7 @@ fun <T> BytecodePatchBuilder.contributeSettings(
     return result
 }
 
-fun BytecodePatchBuilder.settingsToggle(
+fun PatchBuilder<*>.settingsToggle(
     config: SettingsPatchConfig,
     id: String,
     category: SettingsCategory,
@@ -207,7 +198,7 @@ fun BytecodePatchBuilder.settingsToggle(
         }
     }
 
-fun BytecodePatchBuilder.settingsTextInput(
+fun PatchBuilder<*>.settingsTextInput(
     config: SettingsPatchConfig,
     id: String,
     category: SettingsCategory,
@@ -235,7 +226,7 @@ fun BytecodePatchBuilder.settingsTextInput(
         }
     }
 
-fun BytecodePatchBuilder.settingsSingleChoice(
+fun PatchBuilder<*>.settingsSingleChoice(
     config: SettingsPatchConfig,
     id: String,
     category: SettingsCategory,
@@ -261,7 +252,7 @@ fun BytecodePatchBuilder.settingsSingleChoice(
         }
     }
 
-fun BytecodePatchBuilder.settingsMultiChoice(
+fun PatchBuilder<*>.settingsMultiChoice(
     config: SettingsPatchConfig,
     id: String,
     category: SettingsCategory,
@@ -287,7 +278,7 @@ fun BytecodePatchBuilder.settingsMultiChoice(
         }
     }
 
-fun BytecodePatchBuilder.settingsCustomScreen(
+fun PatchBuilder<*>.settingsCustomScreen(
     config: SettingsPatchConfig,
     id: String,
     category: SettingsCategory,
@@ -309,7 +300,7 @@ fun BytecodePatchBuilder.settingsCustomScreen(
         }
     }
 
-fun BytecodePatchBuilder.settingsAction(
+fun PatchBuilder<*>.settingsAction(
     config: SettingsPatchConfig,
     id: String,
     category: SettingsCategory,

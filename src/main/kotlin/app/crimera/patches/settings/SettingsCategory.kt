@@ -4,8 +4,8 @@ package app.crimera.patches.settings
 data class SettingsCategory(
     val id: String,
     val titleResourceName: String,
-    val summaryResourceName: String?,
-    val iconResourceName: String?,
+    val summaryResourceName: String? = null,
+    val iconResourceName: String? = null,
     val order: Int,
 )
 
@@ -13,7 +13,7 @@ data class SettingsCategory(
 data class SettingsGroupMetadata(
     val id: String,
     val titleResourceName: String,
-    val summaryResourceName: String?,
-    val iconResourceName: String?,
+    val summaryResourceName: String? = null,
+    val iconResourceName: String? = null,
     val order: Int,
 )

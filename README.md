@@ -110,7 +110,7 @@ val MY_SETTINGS = SettingsPatchConfig(
 
 val hideAdsPatch = bytecodePatch(name = "Hide ads") {
     val ads = settingsToggle(MY_SETTINGS, id = "myapp.ads.hide", category = Categories.FEED,
-        strings = settingStrings("piko_myapp_hide_ads"), defaultValue = true)
+        strings = settingStrings("piko_myapp_hide_ads_title"), defaultValue = true)
     execute {
         // ... find the method, then read the setting in bytecode:
         ads.returnVoidIfDisabled(method, 0)

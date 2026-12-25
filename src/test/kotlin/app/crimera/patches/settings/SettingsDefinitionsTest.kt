@@ -1,6 +1,6 @@
 package app.crimera.patches.settings
 
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -29,13 +29,17 @@ class SettingsDefinitionsTest {
         try {
             lateinit var settings: FeatureSettings
             val patch =
-                bytecodePatch(name = "Advanced Test settings test", default = false) {
+                patch(name = "Advanced Test settings test", default = false) {
                     settings =
                         contributeSettings(TEST_CONFIG) {
                             category(Categories.CONTENT) {
                                 group(
                                     id = "app.content.post_filtering",
-                                    strings = settingStrings("piko_app_post_filtering"),
+                                    strings =
+                                        settingStrings(
+                                            "piko_app_post_filtering_title",
+                                            summary = "piko_app_post_filtering_summary",
+                                        ),
                                     order = 300,
                                 ) {
                                     FeatureSettings(
@@ -43,7 +47,10 @@ class SettingsDefinitionsTest {
                                             toggle(
                                                 id = "app.content.post_filtering.enabled",
                                                 strings =
-                                                    settingStrings("piko_app_post_filtering_enabled"),
+                                                    settingStrings(
+                                                        "piko_app_post_filtering_enabled_title",
+                                                        summary = "piko_app_post_filtering_enabled_summary",
+                                                    ),
                                                 order = 100,
                                                 defaultValue = false,
                                             ),
@@ -52,7 +59,7 @@ class SettingsDefinitionsTest {
                                                 id = "app.content.post_filtering.blocked_words",
                                                 strings =
                                                     settingStrings(
-                                                        "piko_app_post_filtering_blocked_words",
+                                                        "piko_app_post_filtering_blocked_words_title",
                                                     ),
                                                 order = 200,
                                                 defaultValue = "",
@@ -62,7 +69,7 @@ class SettingsDefinitionsTest {
                                             multiChoice(
                                                 id = "app.content.post_filtering.actions",
                                                 strings =
-                                                    settingStrings("piko_app_post_filtering_actions"),
+                                                    settingStrings("piko_app_post_filtering_actions_title"),
                                                 order = 300,
                                                 defaultValue = setOf("reply"),
                                                 options =
@@ -78,8 +85,7 @@ class SettingsDefinitionsTest {
                                                 id = "app.content.post_filtering.clear",
                                                 strings =
                                                     settingStrings(
-                                                        "piko_app_post_filtering_clear",
-                                                        summary = false,
+                                                        "piko_app_post_filtering_clear_title",
                                                     ),
                                                 order = 400,
                                                 handlerClassDescriptor =
@@ -92,9 +98,12 @@ class SettingsDefinitionsTest {
                 }
 
             assertEquals("app.content.post_filtering.enabled", settings.enabled.id)
+            assertEquals("piko_app_post_filtering_enabled_summary", settings.enabled.summaryResourceName)
             assertEquals(InputKind.MULTILINE, settings.blockedWords.inputKind)
+            assertNull(settings.blockedWords.summaryResourceName)
             assertEquals(setOf("reply"), settings.actions.defaultValue)
             assertEquals("app.content.post_filtering.clear", settings.clear.id)
+            assertNull(settings.clear.summaryResourceName)
             assertEquals(1, patch.dependencies.size)
 
             val snapshot = SettingsContributionIndex.snapshot()
@@ -128,12 +137,12 @@ class SettingsDefinitionsTest {
     @Test
     fun `toggle attaches exactly one hidden contribution dependency`() {
         val patch =
-            bytecodePatch(name = "Test settings test", default = false) {
+            patch(name = "Test settings test", default = false) {
                 settingsToggle(
                     config = TEST_CONFIG,
                     id = "app.content.test",
                     category = Categories.CONTENT,
-                    strings = settingStrings("piko_app_test"),
+                    strings = settingStrings("piko_app_test_title"),
                     defaultValue = true,
                 )
             }

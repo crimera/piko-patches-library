@@ -50,7 +50,7 @@ public final class SettingsRenderer {
         for (SettingsNode.Category category : categories) {
             screen.addPreference(group(preferenceContext, category, groupNavigator));
         }
-        Utils.setPreferenceTitlesToMultiLineIfNeeded(screen);
+        Utils.setPreferenceTitlesToMultiLine(screen);
     }
 
     public static void renderGroup(
@@ -68,7 +68,7 @@ public final class SettingsRenderer {
                 groupNavigator,
                 screenNavigator
         );
-        Utils.setPreferenceTitlesToMultiLineIfNeeded(screen);
+        Utils.setPreferenceTitlesToMultiLine(screen);
     }
 
     public static int renderSearchResults(
@@ -105,7 +105,7 @@ public final class SettingsRenderer {
             screen.addPreference(preference);
             addedResults++;
         }
-        Utils.setPreferenceTitlesToMultiLineIfNeeded(screen);
+        Utils.setPreferenceTitlesToMultiLine(screen);
         return addedResults;
     }
 
@@ -115,7 +115,9 @@ public final class SettingsRenderer {
     ) {
         String path = result.path;
         if (isRtl) path = path.replace(" \u2192 ", " \u2190 ");
-        return path;
+        if (path.isEmpty()) return result.summary;
+        if (result.summary.isEmpty()) return path;
+        return path + "\n" + result.summary;
     }
 
     private static CharSequence highlight(
@@ -550,5 +552,8 @@ public final class SettingsRenderer {
         preference.setKey(node.id);
         preference.setOrder(node.order);
         preference.setTitle(node.title.toString());
+        if (node.summary != null) {
+            preference.setSummary(node.summary.toString());
+        }
     }
 }
