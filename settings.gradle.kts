@@ -34,7 +34,7 @@ dependencyResolutionManagement {
         }
         maven {
             name = "CrimeraPackages"
-            url = uri("https://maven.pkg.github.com/crimera/morphe-bytecode")
+            url = uri("https://maven.pkg.github.com/piko-org/morphe-bytecode")
             if (gprUser != null && gprKey != null) {
                 credentials {
                     username = gprUser

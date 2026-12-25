@@ -60,7 +60,7 @@ afterEvaluate {
                 pom {
                     name = "Piko Extension Library"
                     description = "Shared in-app (dex) code for piko Morphe patch bundles: logging and the themeable settings system"
-                    url = "https://github.com/crimera/piko-patches-library"
+                    url = "https://github.com/piko-org/piko-patches-library"
                     licenses {
                         license {
                             name = "GNU General Public License v3.0 or later"
@@ -74,8 +74,8 @@ afterEvaluate {
                         }
                     }
                     scm {
-                        url = "https://github.com/crimera/piko-patches-library"
-                        connection = "scm:git:https://github.com/crimera/piko-patches-library.git"
+                        url = "https://github.com/piko-org/piko-patches-library"
+                        connection = "scm:git:https://github.com/piko-org/piko-patches-library.git"
                     }
                 }
             }
@@ -84,7 +84,7 @@ afterEvaluate {
         repositories {
             maven {
                 name = "GitHubPackages"
-                url = uri("https://maven.pkg.github.com/crimera/piko-patches-library")
+                url = uri("https://maven.pkg.github.com/piko-org/piko-patches-library")
                 credentials {
                     username = providers.gradleProperty("gpr.user").getOrElse(System.getenv("GITHUB_ACTOR") ?: "")
                     password = providers.gradleProperty("gpr.key").getOrElse(System.getenv("GITHUB_TOKEN") ?: "")
